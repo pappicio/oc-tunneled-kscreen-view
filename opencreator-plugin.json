@@ -1,0 +1,23 @@
+{
+  "id": "oc-tunneled-kscreen-view",
+  "name": "OpenCreator KlipperScreen Remote Viewer",
+  "version": "1.0.0",
+  "description": "Tunneled only: web page on port 8085 that shows the KlipperScreen display and sends taps and swipes to it.",
+  "author": "pappicio",
+  "repository": "https://github.com/pappicio/oc-kscreen-view",
+  "tunneled": true,
+  "soc": false,
+  "scripts": {
+    "install": "install.sh",
+    "update": "update.sh",
+    "uninstall": "uninstall.sh"
+  },
+  "open_link": "http://opencreatorsbc.local:8085/",
+  "startup": [
+    {
+      "name": "kscreen-view",
+      "exec": "bin/kscreen-view-start.sh",
+      "type": "service"
+    }
+  ]
+}
