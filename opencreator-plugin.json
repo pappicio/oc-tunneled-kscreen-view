@@ -5,20 +5,20 @@
   "description": "Tunneled only: web page on port 8085 that shows the KlipperScreen display and sends taps and swipes to it.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-kscreen-view",
+  "requires": {
+    "modes": ["sbc"]
+  },
   "open_link": "http://opencreatorsbc.local:8085/",
+  "scripts": {
+    "install": "install.sh",
+    "update": "update.sh",
+    "uninstall": "uninstall.sh"
+  },
   "startup": [
     {
       "name": "kscreen-view",
       "exec": "bin/kscreen-view-start.sh",
       "type": "service"
     }
-  ],
-  "scripts": {
-    "install": "install.sh",
-    "update": "update.sh",
-    "uninstall": "uninstall.sh"
-  },
-  "requires": {
-    "modes": ["sbc"]
-  }
+  ]
 }
