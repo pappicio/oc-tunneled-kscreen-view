@@ -9,4 +9,7 @@ until [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && [ -c /dev/uinput ]; do
     sleep 2
 done
 
-exec /usr/bin/python3 "$PLUGIN_DIR/kscreen_view.py"
+# less memory: one heap for all threads, given back when it is free
+export MALLOC_ARENA_MAX=1 MALLOC_TRIM_THRESHOLD_=131072 MALLOC_MMAP_THRESHOLD_=131072
+
+exec /usr/bin/python3 -B "$PLUGIN_DIR/kscreen_view.py"

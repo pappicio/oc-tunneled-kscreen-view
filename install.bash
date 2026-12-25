@@ -7,8 +7,8 @@ source "$SCRIPT_DIR/scripts/lib.sh"
 
 [ -f "$PLUGIN_DIR/kscreen_view.py" ] || { echo "ERROR: missing $PLUGIN_DIR/kscreen_view.py" >&2; exit 1; }
 [ -f "$SCRIPT_DIR/bin/kscreen-view-start.sh" ] || { echo "ERROR: missing startup wrapper" >&2; exit 1; }
-command -v grim >/dev/null 2>&1 || { echo "ERROR: grim not found (sudo apt install grim)" >&2; exit 1; }
-python3 -c 'import evdev' 2>/dev/null || { echo "ERROR: python3 evdev not found (sudo apt install python3-evdev)" >&2; exit 1; }
+[ -f "$PLUGIN_DIR/page.html" ] || { echo "ERROR: missing $PLUGIN_DIR/page.html" >&2; exit 1; }
+/usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' || { echo "ERROR: Python 3.9 or newer is needed" >&2; exit 1; }
 
 chmod 755 "$PLUGIN_DIR/kscreen_view.py" "$SCRIPT_DIR/bin/kscreen-view-start.sh"
 
