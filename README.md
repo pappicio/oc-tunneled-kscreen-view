@@ -1,5 +1,7 @@
 # OpenCreator KlipperScreen Remote Viewer
 
+<img src="https://repository-images.githubusercontent.com/1497267562/739158c2-50c6-4903-8d2a-0a89af7e30a7" alt="KlipperScreen in the browser" width="700">
+
 Tunneled only: runs on the SBC next to KlipperScreen and shows its display on a web page, **port 8085**:
 
 `http://opencreatorsbc.local:8085/`
