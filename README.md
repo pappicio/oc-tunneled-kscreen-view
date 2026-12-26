@@ -6,6 +6,9 @@ Tunneled only: runs on the SBC next to KlipperScreen and shows its display on a 
 
 `http://opencreatorsbc.local:8085/`
 
+> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
+> to prints, to property or to people caused by using it.
+
 The finger follows the pointer: tap, drag, hold (or right click) for a long press. It is **single touch**: no pinch or multi-finger. Up to 4 browsers at once; one of them at a time has the finger.
 
 Only the 64x64 tiles of the screen that changed are sent, compressed, up to 10 times a second and with at most a fifth of one core for each browser. A still screen, or a page nobody looks at, costs nothing.
