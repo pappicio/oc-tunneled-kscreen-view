@@ -1,7 +1,7 @@
 {
   "id": "oc-tunneled-kscreen-view",
   "name": "OpenCreator KlipperScreen Remote Viewer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Tunneled only: web page on port 8085 that shows the KlipperScreen display live and lets you use it: only what changes is sent, compressed.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-tunneled-kscreen-view",

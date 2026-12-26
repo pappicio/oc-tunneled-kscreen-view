@@ -31,7 +31,7 @@ import threading
 import time
 import zlib
 
-VERSION = "2.0.1"
+VERSION = "2.0.0"
 PORT = int(os.environ.get("KSCREEN_PORT", "8085"))
 UINPUT = os.environ.get("KSCREEN_UINPUT", "/dev/uinput")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page.html")
