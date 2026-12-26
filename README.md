@@ -74,3 +74,28 @@ There is no password: use it only on a trusted network, do not expose the port t
 - [The Wayland protocol](https://wayland.freedesktop.org/docs/html/) and wlr-screencopy-unstable-v1 of [wlr-protocols](https://gitlab.freedesktop.org/wlroots/wlr-protocols)
 
 VNC is a trademark of RealVNC Ltd. This project is not affiliated with it.
+
+## What it installs or checks
+
+The OpenCreator plugins work together, so installing or updating any of them checks that these are present on both
+machines, and installs the missing ones:
+
+| Machine | Plugin | What it is for |
+|---|---|---|
+| Creator 5 (SoC) | [opencreator-mdns](https://github.com/pappicio/opencreator-mdns) | the name `opencreatorsoc.local` |
+| Creator 5 (SoC) | [api-server](https://github.com/pappicio/api-server) | dashboard of the Creator, SoC / tunneled switch, sync with the SBC |
+| SBC | [oc-plugin manager for SBC](https://github.com/pappicio/oc-plugin-manager-for-SBC-) | `oc-plugin` on the SBC: installs and starts its plugins |
+| SBC | [oc-tunneled-mode-monitor](https://github.com/pappicio/oc-tunneled-mode-monitor) | dashboard of the SBC, SoC / tunneled switch, sync with the Creator |
+| SBC | [oc-tunneled-mdns](https://github.com/pappicio/oc-tunneled-mdns) | the name `opencreatorsbc.local` |
+
+For itself, this plugin also installs or checks:
+
+- adds your user to the `input` group, removes the old viewer services, and offers the setting for KlipperScreen without a screen
+
+- **At install** it asks the IP address of the Creator (suggested when `opencreatorsoc.local` answers), user `[opencreator]`,
+  SSH port `[22]` and password.
+- What is already there is never touched. The password goes to `ssh` only and is not stored.
+- **An update** asks for the other machine only if something is missing there.
+- If the other machine is off or the password is wrong, this plugin is installed all the same.
+- During a print nothing of this is installed. To run the check later, from the plugin folder: `sh scripts/oc-peer.sh`
+- **Uninstalling** removes only this plugin, never the ones in the table.

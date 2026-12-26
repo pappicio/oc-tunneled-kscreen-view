@@ -23,8 +23,8 @@ HEADLESS="$SYSTEMD_DIR/KlipperScreen.service.d/headless.conf"
 HEADLESS_ADDED=0
 if systemctl cat KlipperScreen.service >/dev/null 2>&1 && [ ! -f "$HEADLESS" ]; then
     ANSWER="${OC_KSCREEN_HEADLESS:-}"
-    if [ -z "$ANSWER" ] && [ -t 0 ]; then
-        read -rp "Use KlipperScreen without a physical screen? [y/N]: " ANSWER
+    if [ -z "$ANSWER" ] && ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
+        read -rp "Use KlipperScreen without a physical screen? [y/N]: " ANSWER < /dev/tty 2> /dev/tty || ANSWER=""
     fi
     if [[ "$ANSWER" =~ ^[YySs]$ ]]; then
         $SUDO mkdir -p "$(dirname "$HEADLESS")"
