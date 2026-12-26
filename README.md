@@ -8,13 +8,29 @@ The finger follows the pointer: tap, drag, hold (or right click) for a long pres
 
 Only the 64x64 tiles of the screen that changed are sent, compressed, up to 10 times a second and with at most a fifth of one core for each browser. A still screen, or a page nobody looks at, costs nothing.
 
+It also works **as a webcam in Mainsail, touch included** (see below), and with **no physical screen at all**: KlipperScreen runs on a virtual display.
+
 For scripts, as before: `/s.png`, `/tap?x=&y=`, `/swipe?x1=&y1=&x2=&y2=&ms=` (positions from 0 to 1).
 
-## Needs
+## Before you start: KlipperScreen on the SBC
 
-KlipperScreen on Wayland (cage, or another wlroots compositor, at `wayland-0`), `/dev/uinput`, Python 3.9 or newer. Nothing else: `grim` and `python3-evdev` are not used any more.
+This plugin only shows KlipperScreen, it does not install it. First make it work on the SBC, **with the Wayland backend**.
 
-`XDG_RUNTIME_DIR=/run/user/$(id -u) python3 kscreen_view.py --check` shows whether it can see the screen.
+1. Install KlipperScreen (for example with KIAUH). At `Backend X11 or Wayland (cage)?` answer **`w`**, then choose **Cage**. The default is X11, and with X11 this plugin cannot see the screen.
+2. **No physical screen?** Turn on the virtual display. The installer of this plugin asks `Use KlipperScreen without a physical screen? [y/N]`: answer **`y`**. If the question does not appear, do it by hand:
+
+   ```sh
+   sudo mkdir -p /etc/systemd/system/KlipperScreen.service.d
+   printf '%s\n' '[Service]' 'Environment=WLR_BACKENDS=headless,libinput' 'Environment=WLR_HEADLESS_OUTPUTS=1' 'Environment=WLR_RENDERER=pixman' | sudo tee /etc/systemd/system/KlipperScreen.service.d/headless.conf
+   sudo systemctl daemon-reload
+   sudo systemctl restart KlipperScreen
+   ```
+
+   To go back to a real screen, delete `headless.conf`, then run the last two commands again.
+
+3. Check that it is running: `systemctl is-active KlipperScreen` must say `active`.
+
+It also needs `/dev/uinput` (for the touch) and Python 3.9 or newer. Nothing else: `grim` and `python3-evdev` are not used any more.
 
 ## Install
 
@@ -22,7 +38,26 @@ KlipperScreen on Wayland (cage, or another wlroots compositor, at `wayland-0`), 
 oc-plugin install https://github.com/pappicio/oc-tunneled-kscreen-view
 ```
 
-oc-plugin runs it as a startup item. The installer removes the legacy `ks-watch` / `kscreen-view` units that owned port 8085 and, only if you answer yes (or set `OC_KSCREEN_HEADLESS=y`), adds the headless drop-in for KlipperScreen without a physical screen.
+oc-plugin runs it as a startup item. The installer adds your user to the `input` group if needed: in that case **reboot the SBC once**. It also removes the legacy `ks-watch` / `kscreen-view` units that owned port 8085.
+
+## As a webcam in Mainsail
+
+Settings > Webcams > Add webcam:
+
+| | Live, with touch | Picture only |
+|---|---|---|
+| Service | `HTML Iframe` | `Adaptive MJPEG-Streamer` |
+| URL | URL Stream: `http://opencreatorsbc.local:8085/` | URL Snapshot: `http://opencreatorsbc.local:8085/s.png` |
+
+Use the first one: it sends only what changes and you can use the screen from there. The second asks for a whole picture every time, so keep its frame rate low. If the `.local` name does not work on your PC, write the IP of the SBC. Leave rotation and flip off. If there are black bars, set the aspect ratio of your screen, for example `5:3` for 800x480.
+
+If Mainsail is opened over `https`, the browser blocks this `http` page.
+
+## If it does not work
+
+- **Page does not open**: the plugin waits for the Wayland socket. `ls /run/user/$(id -u)/wayland-0` must exist, otherwise KlipperScreen is stopped or runs on X11.
+- **Is the screen visible?** From the plugin folder: `XDG_RUNTIME_DIR=/run/user/$(id -u) python3 kscreen_view.py --check` prints its size.
+- **Page still does not open, with the socket there**: `test -w /dev/uinput && echo ok` must print `ok`. If not, reboot the SBC after the first install.
 
 ## Network access
 
