@@ -6,6 +6,7 @@
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/oc-tunneled-kscreen-view",
   "requires": {
+    "models": ["Creator5", "Creator5Pro"],
     "modes": ["sbc"]
   },
   "open_link": "http://opencreatorsbc.local:8085/",
