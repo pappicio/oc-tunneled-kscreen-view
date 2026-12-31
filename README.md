@@ -4,7 +4,7 @@
 
 Tunneled only: runs on the SBC next to KlipperScreen and shows its display on a web page, **port 8085**:
 
-`http://opencreatorsbc.local:8085/`
+`http://<SBC IP>:8085/`
 
 > **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
 > to prints, to property or to people caused by using it.
@@ -52,7 +52,7 @@ Settings > Webcams > Add webcam:
 | | Live, with touch | Picture only |
 |---|---|---|
 | Service | `HTML Iframe` | `Adaptive MJPEG-Streamer` |
-| URL | URL Stream: `http://opencreatorsbc.local:8085/` | URL Snapshot: `http://opencreatorsbc.local:8085/s.png` |
+| URL | URL Stream: `http://<SBC IP>:8085/` | URL Snapshot: `http://<SBC IP>:8085/s.png` |
 
 Use the first one: it sends only what changes and you can use the screen from there. The second asks for a whole picture every time, so keep its frame rate low. If the `.local` name does not work on your PC, write the IP of the SBC. Leave rotation and flip off. If there are black bars, set the aspect ratio of your screen, for example `5:3` for 800x480.
 
@@ -85,17 +85,17 @@ machines, and installs the missing ones:
 
 | Machine | Plugin | What it is for |
 |---|---|---|
-| Creator 5 (SoC) | [opencreator-mdns](https://github.com/pappicio/opencreator-mdns) | the name `opencreatorsoc.local` |
 | Creator 5 (SoC) | [api-server](https://github.com/pappicio/api-server) | dashboard of the Creator, SoC / tunneled switch, sync with the SBC |
 | SBC | [oc-plugin manager for SBC](https://github.com/pappicio/oc-plugin-manager-for-SBC-) | `oc-plugin` on the SBC: installs and starts its plugins |
 | SBC | [oc-tunneled-mode-monitor](https://github.com/pappicio/oc-tunneled-mode-monitor) | dashboard of the SBC, SoC / tunneled switch, sync with the Creator |
-| SBC | [oc-tunneled-mdns](https://github.com/pappicio/oc-tunneled-mdns) | the name `opencreatorsbc.local` |
+
+The two machines find each other with OpenCreator's own link ([oc-plugin link](https://opencreatorcfw.github.io/cfw/rpi-klipper/link/)): mDNS is not needed any more. The plugins opencreator-mdns and oc-tunneled-mdns are removed when all the plugins on both machines are up to date.
 
 For itself, this plugin also installs or checks:
 
 - adds your user to the `input` group, removes the old viewer services, and offers the setting for KlipperScreen without a screen
 
-- **At install** it asks the IP address of the Creator (suggested when `opencreatorsoc.local` answers), user `[opencreator]`,
+- **At install** it asks the IP address of the Creator (suggested when the two are linked), user `[opencreator]`,
   SSH port `[22]` and password.
 - What is already there is updated only when its repository has a newer version; its settings stay. The password goes to `ssh` only and is not stored.
 - **An update** asks for the other machine only if something is missing there or too old.
