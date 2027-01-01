@@ -6,8 +6,12 @@ Tunneled only: runs on the SBC next to KlipperScreen and shows its display on a 
 
 `http://<SBC IP>:8085/`
 
-> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
-> to prints, to property or to people caused by using it.
+> **Disclaimer**
+>
+> This plugin is provided "as is", without warranty of any kind, express or implied. Whoever installs or uses it does so entirely at
+> their own risk and under their own full responsibility. To the maximum extent permitted by law, the author accepts no
+> liability of any kind for any damage, loss or injury, direct or indirect, to the printer, to prints, to property, to data or
+> to people, arising from installing it, using it or not being able to use it. By installing it you accept these terms.
 
 The finger follows the pointer: tap, drag, hold (or right click) for a long press. It is **single touch**: no pinch or multi-finger. Up to 4 browsers at once; one of them at a time has the finger.
 
